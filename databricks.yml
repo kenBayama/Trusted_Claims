@@ -1,0 +1,24 @@
+# Databricks Asset Bundle – Trusted Claims
+
+bundle:
+  name: trusted-claims
+
+workspace:
+  host: ${var.workspace_host}
+
+variables:
+  catalog:
+    description: Catalogue Unity Catalog
+    default: data_quality
+  warehouse_id:
+    description: ID du SQL Warehouse Serverless
+    default: ""
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: ${var.workspace_host}
+
+# Resources will be added in subsequent phases
