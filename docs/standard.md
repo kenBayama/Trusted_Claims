@@ -1,7 +1,8 @@
-# Standards de développement & architecture – Trusted Claims
+# Standards de développement & architecture – POC Observabilité & Data Quality
 
 ## 1. Principes généraux
-- **Production-ready mindset** : le code et les artefacts doivent être maintenables, documentés et reproductibles.
+- **Production Ready** : le code, la structure, la documentation et les pratiques doivent être de niveau production.
+- Seules exceptions volontaires : volumes de données réduits et compute limité (contraintes Free Edition et coût).
 - **Unity Catalog first** : toutes les tables, vues et volumes vivent dans Unity Catalog.
 - **Infrastructure as Code** : Asset Bundles (databricks.yml) pour jobs, pipelines, permissions et monitoring.
 - **Idempotence** : tous les pipelines et notebooks doivent pouvoir être réexécutés sans effet de bord indésirable.
@@ -35,15 +36,21 @@ Chaque couche doit documenter :
 - Pas de données silencieusement perdues.
 
 ## 5. Code
+- **Approche production** : la logique métier réutilisable va dans `src/` (modules Python).
+- Les notebooks dans `notebooks/` doivent rester fins : ils orchestrent et appellent le code de `src/`.
 - PySpark / Spark SQL privilégié.
 - Notebooks : un objectif par notebook, paramètres en widgets, logging clair.
-- Code réutilisable dans `src/` lorsque pertinent (fonctions de validation, helpers).
 - Commentaires en français ou anglais technique, concis.
+- Structure cible :
+  ```
+  src/trusted_claims/     # logique métier
+  notebooks/              # points d’entrée fins
+  ```
 
 ## 6. Gouvernance Unity Catalog
 - Tags obligatoires : `owner`, `domain`, `layer`, `sensitivity`, `sla`.
 - Ownership explicite sur les tables Gold.
-- Privilèges least-privilege.
+- Privilèges least-privilege (voir Phase 8).
 
 ## 7. Asset Bundles
 - Un seul `databricks.yml` à la racine.
