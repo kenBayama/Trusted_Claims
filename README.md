@@ -11,8 +11,10 @@ Aujourd’hui, les problèmes de qualité (doublons, données incomplètes, reta
 
 **Objectif du projet** : Démontrer une plateforme Databricks production-ready qui garantit la qualité, l’observabilité et la traçabilité des données de sinistres, avec posture Tech Lead.
 
-## Definition of Done (DoD)
-Validé seulement si l’ensemble des éléments suivants sont livrés :
+## Definition of Done (DoD) 
+La Definition of Done détaillée est disponible dans [`docs/definition-of-done.md`](docs/definition-of-done.md).
+
+Version résumée :
 - Medallion + standards documentés
 - Expectations classiques **et** DLT/Lakeflow + comparaison (ADR)
 - Lakehouse Monitoring + anomaly detection
