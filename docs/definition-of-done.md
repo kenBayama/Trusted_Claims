@@ -39,7 +39,10 @@ Il s’applique à toutes les phases du projet et sert de référence commune (s
 - [ ] Personas documentés (au moins 2)
 
 ### Tests & Validation
-- [ ] Tests de base présents (comptages, règles métier critiques, non-régression)
+- [ ] Tests unitaires automatisés présents et verts pour la logique pure dans `src/`
+- [ ] Tests d’intégration / transformation présents pour **toutes les couches** (Bronze, Silver, Gold)
+- [ ] Couverture des règles de qualité, quarantaine et agrégats métier
+- [ ] Les tests passent en local (`pytest`) avant le commit
 - [ ] Le livrable a été exécuté avec succès sur l’environnement cible
 - [ ] Validation métier ou technique obtenue
 

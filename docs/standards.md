@@ -41,10 +41,17 @@ Chaque couche doit documenter :
 - PySpark / Spark SQL privilégié.
 - Notebooks : un objectif par notebook, paramètres en widgets, logging clair.
 - Commentaires en français ou anglais technique, concis.
+- **Tests automatisés obligatoires (Production Ready)** :
+  - Tests unitaires (pytest) pour toute logique pure dans `src/`
+  - Tests d’intégration / transformation pour **toutes les couches** (Bronze, Silver, Gold)
+  - Les tests doivent couvrir les règles de qualité, les rejets et les agrégats
+  - Les tests doivent passer en local avant tout commit
+  - Structure : `tests/` avec un fichier par domaine/couche
 - Structure cible :
   ```
   src/trusted_claims/     # logique métier
   notebooks/              # points d’entrée fins
+  tests/                  # tests unitaires + intégration (toutes couches)
   ```
 
 ## 6. Gouvernance Unity Catalog
