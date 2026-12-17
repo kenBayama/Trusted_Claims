@@ -20,11 +20,43 @@ Cette Definition of Done (style production) s’applique à l’ensemble du proj
 
 ## Structure du repository
 
+```
+Trusted_Claims/
+  databricks.yml              # Asset Bundle racine
+  pyproject.toml              # Config centralisée (Black, Ruff, mypy, pytest)
+  docs/
+    standards.md              # Standard de développement (référence)
+    definition-of-done.md
+    git-conventions.md
+    cost-rules.md
+    roadmap-production.md
+    adr/                      # Architecture Decision Records
+  resources/
+    schemas.yml               # Schemas UC (IaC)
+    jobs/                     # Définitions des jobs Databricks
+  src/
+    trusted_claims/
+      common/                 # Checks, logging, tags partagés
+      claims/                 # Domaine claims (bronze / silver / gold)
+      policies/               # Domaine policies
+      customers/              # Domaine customers
+  notebooks/
+    claims/                   # Notebooks pipeline claims
+```
+
+## Domaines
+
+| Domaine | Schemas UC | Statut |
+|---------|-----------|--------|
+| `claims` | `claims_bronze`, `claims_silver`, `claims_gold` | 🚧 En cours |
+| `policies` | `policies_bronze`, `policies_silver`, `policies_gold` | ⏳ Planifié |
+| `customers` | `customers_bronze`, `customers_silver`, `customers_gold` | ⏳ Planifié |
+
 ## Statut des phases
 | Phase | Description | Statut |
 |-------|-------------|--------|
 | 1 | Initialisation – Repo + standards + règles de coût | ✅ Complétée |
-| 2 | Medallion – Bronze/Silver/Gold + ADR | ✅ Complétée |
+| 2 | Medallion – Bronze/Silver/Gold + ADR | 🚧 En cours |
 | 3 | Data Quality classique – Expectations PySpark/SQL + quarantaine | ⏳ |
 | 4 | Data Quality DLT – Pipeline Triggered + Expectations natives | ⏳ |
 | 5 | Comparaison – ADR des deux approches | ⏳ |

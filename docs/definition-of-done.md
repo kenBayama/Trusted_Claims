@@ -7,7 +7,7 @@ Il s’applique à toutes les phases du projet et sert de référence commune (s
 ## 1. Critères généraux (applicables à tout livrable)
 
 - [ ] Le code ou l’artefact est versionné dans le repository
-- [ ] Il respecte les standards du projet (`docs/standards.md`)
+- [ ] Il respecte les standards du projet ([`docs/standards.md`](standards.md))
 - [ ] La documentation associée est à jour
 - [ ] Aucun secret ou credential n’est présent en clair
 - [ ] Le coût a été pris en compte (Serverless prioritaire, volumes maîtrisés)
